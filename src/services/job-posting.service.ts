@@ -36,7 +36,7 @@ export default class JobPostingService {
         return jobPosting;
     }
 
-    static async editJobPostingById(jobPosting: JobPosting, body) {
+    static async editJobPostingById(jobPosting: JobPosting, body: CreationAttributes<JobPosting>) {
         await jobPosting.update(body);
     }
 
