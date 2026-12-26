@@ -1,4 +1,4 @@
-﻿import { fn, col, Op } from "sequelize";
+﻿import { fn, col, Op, CreationAttributes } from "sequelize";
 import JobPosting from "../models/job-posting.model";
 import JobApplication from "../models/job-application.model";
 import User from "../models/user.model";
@@ -6,7 +6,7 @@ import { APP_ERROR } from "../constants/errors.constants";
 import { JOB_POSTING_LIST_STATUS, JOB_POSTING_STATUS } from "../constants/job-posting.constants";
 
 export default class JobPostingService {
-    static async createJobPosting(body, id_user) {
+    static async createJobPosting(body: CreationAttributes<JobPosting>, id_user: number) {
         await JobPosting.create({...body, created_by: id_user});
     }
 
